@@ -74,7 +74,7 @@ export function MenuCuenta({ onAbrir, onCerrarSesion }: MenuCuentaProps) {
         aria-expanded={abierto}
         onClick={() => setAbierto((valor) => !valor)}
       >
-        <CircleUserRound size={25} aria-hidden="true" />
+        <CircleUserRound size={22} aria-hidden="true" />
         <span className={estilos.etiqueta}>Usuario</span>
       </button>
 

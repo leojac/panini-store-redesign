@@ -4,11 +4,11 @@ services:
       context: .
       args:
         VITE_BASE_HREF: ${VITE_BASE_HREF:-/}
-    image: panini-fake:local
+    image: panini-store-redesign:local
     ports:
       - '${APP_PORT:-8083}:80'
     environment:
-      VITE_APP_NAME: ${VITE_APP_NAME:-Panini}
+      VITE_APP_NAME: ${VITE_APP_NAME:-Panini Store Redesign}
       VITE_MOCK_LATENCY_MS: ${VITE_MOCK_LATENCY_MS:-350}
     healthcheck:
       test: ['CMD', 'wget', '-qO', '/dev/null', 'http://127.0.0.1${VITE_BASE_HREF:-/}health']

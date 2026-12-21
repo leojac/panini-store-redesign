@@ -1,0 +1,115 @@
+/*
+ * Menú de tema de la cabecera (React y Astro pintan el mismo HTML con estas clases). Se copia tal
+ * cual junto a select.css. Usa los tokens de tema.css.
+ */
+.theme-menu {
+  position: relative;
+  flex: none;
+}
+
+/* Botón de la cabecera: solo el icono del modo actual. */
+.theme-menu-trigger {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radio-control, 8px);
+  background: transparent;
+  color: var(--color-texto);
+  cursor: pointer;
+  transition: background-color 150ms ease-out;
+}
+
+.theme-menu-trigger:hover,
+.theme-menu-trigger[aria-expanded='true'] {
+  background: var(--color-acento-suave);
+}
+
+.theme-menu-icon {
+  display: flex;
+}
+
+.theme-menu-icon[hidden] {
+  display: none;
+}
+
+/* Panel con las tres opciones, cada una con icono y texto. */
+.theme-menu-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 30;
+  display: grid;
+  gap: 2px;
+  min-width: 11rem;
+  padding: 4px;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-control, 8px);
+  background: var(--color-superficie);
+  box-shadow: var(--sombra-menu);
+  animation: theme-menu-in 150ms ease-out;
+}
+
+.theme-menu-panel[hidden] {
+  display: none;
+}
+
+.theme-menu-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--color-texto);
+  font: inherit;
+  font-size: 0.9rem;
+  text-align: start;
+  cursor: pointer;
+}
+
+.theme-menu-option:hover {
+  background: var(--color-acento-suave);
+}
+
+/* La opción actual va en negrita y con Check, no solo con color. */
+.theme-menu-option[aria-pressed='true'] {
+  color: var(--color-acento);
+  font-weight: 700;
+}
+
+.theme-menu-check {
+  margin-inline-start: auto;
+  visibility: hidden;
+}
+
+.theme-menu-option[aria-pressed='true'] .theme-menu-check {
+  visibility: visible;
+}
+
+@keyframes theme-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-menu-trigger {
+    transition: none;
+  }
+
+  .theme-menu-panel {
+    animation-name: theme-menu-fade;
+  }
+}
+
+@keyframes theme-menu-fade {
+  from {
+    opacity: 0;
+  }
+}

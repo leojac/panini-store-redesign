@@ -4,12 +4,12 @@
 
 .boton {
   display: flex;
-  min-height: 2.75rem;
+  min-height: 2.5rem;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.3rem 0.5rem;
+  padding: 0.25rem 0.5rem;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radio-control);
   background: transparent;
   color: var(--color-texto-marca);
   cursor: pointer;
@@ -36,10 +36,10 @@
   z-index: 50;
   width: min(21rem, calc(100vw - 1rem));
   padding: 0.5rem;
-  border: 1px solid var(--borde);
+  border: 1px solid var(--color-borde);
   border-radius: 1rem;
-  background: var(--superficie);
-  color: var(--texto);
+  background: var(--color-superficie);
+  color: var(--color-texto);
   box-shadow: 0 16px 42px rgb(4 13 32 / 28%);
 }
 
@@ -73,7 +73,7 @@
 }
 
 .identidad span {
-  color: var(--texto-suave);
+  color: var(--color-texto-secundario);
   font-size: 0.8rem;
 }
 
@@ -81,8 +81,8 @@
   display: grid;
   gap: 0.35rem;
   padding: 0.7rem 0.8rem;
-  border-block: 1px solid var(--borde);
-  background: var(--fondo);
+  border-block: 1px solid var(--color-borde);
+  background: var(--color-fondo);
   font-size: 0.82rem;
 }
 
@@ -112,7 +112,7 @@
   border: 0;
   border-radius: 0.65rem;
   background: transparent;
-  color: var(--texto);
+  color: var(--color-texto);
   font: inherit;
   font-size: 0.85rem;
   text-align: start;
@@ -123,7 +123,7 @@
 .accesos button:hover,
 .accesos a:hover,
 .cerrarSesion:hover {
-  background: var(--fondo-suave);
+  background: var(--color-superficie-suave);
 }
 
 .accesos button span,
@@ -144,20 +144,20 @@
   height: 1.35rem;
   place-items: center;
   border-radius: 999px;
-  background: var(--fondo-suave);
-  color: var(--texto-suave);
+  background: var(--color-superficie-suave);
+  color: var(--color-texto-secundario);
 }
 
 .cerrarSesion {
   width: 100%;
-  border-top: 1px solid var(--borde);
+  border-top: 1px solid var(--color-borde);
   border-radius: 0;
 }
 
 .marca {
   display: block;
   padding: 0.3rem 0.65rem 0.2rem;
-  color: var(--texto-suave);
+  color: var(--color-texto-secundario);
   font-size: 0.7rem;
   text-align: end;
 }

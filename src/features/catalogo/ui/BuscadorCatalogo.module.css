@@ -7,10 +7,10 @@
 
 .buscador input {
   width: 100%;
-  height: 2.75rem;
+  height: 2.5rem; /* mismo alto que los controles de la cabecera (40 px) */
   padding: 0 3rem 0 1rem;
   border: 2px solid transparent;
-  border-radius: 999px;
+  border-radius: var(--radio-control);
   background: var(--color-superficie);
   color: var(--color-texto);
 }
@@ -19,15 +19,76 @@
   color: var(--color-texto-placeholder);
 }
 
-.buscador button {
+.enviar {
   position: absolute;
   inset-block: 0;
   inset-inline-end: 0.35rem;
   display: grid;
   place-items: center;
-  width: 2.75rem;
+  width: 2.5rem;
   border: 0;
   background: none;
   color: var(--color-accion);
   cursor: pointer;
+}
+
+/* Solo en móvil: lupa para abrir y X para cerrar. */
+.abrir,
+.cerrar {
+  display: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: var(--radio-control);
+  background: transparent;
+  color: var(--color-texto-marca);
+  cursor: pointer;
+}
+
+.abrir:hover {
+  background: rgb(255 255 255 / 14%);
+}
+
+/* En móvil el buscador se pliega a la lupa; abierto cubre la fila completa de la cabecera. */
+@media (width < 36rem) {
+  .buscador {
+    flex: none;
+  }
+
+  .abrir {
+    display: grid;
+  }
+
+  .buscador:not([data-abierto]) input,
+  .buscador:not([data-abierto]) .enviar {
+    display: none;
+  }
+
+  .buscador[data-abierto] {
+    position: absolute;
+    inset: 0.5rem 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-2);
+    max-width: none;
+  }
+
+  .buscador[data-abierto] .abrir {
+    display: none;
+  }
+
+  .buscador[data-abierto] input {
+    flex: 1;
+  }
+
+  .buscador[data-abierto] .enviar {
+    inset-inline-end: 3.35rem;
+  }
+
+  .buscador[data-abierto] .cerrar {
+    display: grid;
+    flex: none;
+  }
 }

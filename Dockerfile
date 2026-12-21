@@ -10,11 +10,12 @@ ENV VITE_BASE_HREF=$VITE_BASE_HREF
 COPY . .
 RUN npm run verify
 
-FROM nginx:alpine AS production
+FROM nginx:1.30.9-alpine AS production
 ARG VITE_BASE_HREF=/
 ENV VITE_BASE_HREF=$VITE_BASE_HREF
 # nginx procesa las plantillas con las variables de entorno (${VITE_BASE_HREF}).
 COPY nginx.conf /etc/nginx/templates/default.conf.template
+COPY security-headers.conf /etc/nginx/security-headers.conf
 COPY --from=builder /app/dist /usr/share/nginx/html${VITE_BASE_HREF}
 # Este script genera config.js y luego delega en el entrypoint original de nginx.
 COPY docker-entrypoint.sh /app-entrypoint.sh

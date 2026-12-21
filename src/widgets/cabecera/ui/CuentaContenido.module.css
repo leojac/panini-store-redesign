@@ -8,7 +8,7 @@
   align-items: center;
   gap: 0.75rem;
   padding: 0.25rem 0 1rem;
-  border-bottom: 1px solid var(--borde);
+  border-bottom: 1px solid var(--color-borde);
 }
 
 .encabezado > div {
@@ -19,7 +19,7 @@
 .encabezado > div span,
 .pie,
 .nota {
-  color: var(--texto-suave);
+  color: var(--color-texto-secundario);
   font-size: 0.82rem;
 }
 
@@ -45,9 +45,9 @@
   display: grid;
   gap: 0.75rem;
   padding: 1rem;
-  border: 1px solid var(--borde);
+  border: 1px solid var(--color-borde);
   border-radius: 0.9rem;
-  background: var(--fondo);
+  background: var(--color-fondo);
 }
 
 .tarjeta h3,
@@ -60,41 +60,8 @@
 .vacioGrande p,
 .descripcion {
   margin: 0;
-  color: var(--texto-suave);
+  color: var(--color-texto-secundario);
   font-size: 0.9rem;
-}
-
-.opcionesTema {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-}
-
-.opcionesTema button,
-.accion,
-.enlace {
-  display: inline-flex;
-  min-height: 2.75rem;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  padding: 0.5rem 0.8rem;
-  border: 1px solid var(--borde);
-  border-radius: 0.65rem;
-  background: var(--superficie);
-  color: var(--texto);
-  font: inherit;
-  font-size: 0.85rem;
-  font-weight: 650;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.opcionesTema button[aria-pressed='true'],
-.accion {
-  border-color: var(--color-accion-fondo);
-  background: var(--color-accion-fondo);
-  color: var(--color-accion-texto);
 }
 
 .formulario {
@@ -113,10 +80,10 @@
   width: 100%;
   min-height: 2.75rem;
   padding: 0.5rem 0.7rem;
-  border: 1px solid var(--borde);
+  border: 1px solid var(--color-borde);
   border-radius: 0.55rem;
-  background: var(--superficie);
-  color: var(--texto);
+  background: var(--color-superficie);
+  color: var(--color-texto);
 }
 
 .tituloTarjeta {
@@ -146,7 +113,7 @@
 
 .lista li {
   padding: 0.75rem;
-  border: 1px solid var(--borde);
+  border: 1px solid var(--color-borde);
   border-radius: 0.65rem;
 }
 
@@ -176,7 +143,7 @@
 }
 
 .saldo small {
-  color: var(--texto-suave);
+  color: var(--color-texto-secundario);
 }
 
 .casilla {

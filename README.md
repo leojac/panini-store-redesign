@@ -92,8 +92,8 @@ secretos aquí.
 ## Docker
 
 ```bash
-docker build --build-arg VITE_BASE_HREF=/tienda/ -t panini-fake:1.0.0 .
-docker run --rm -p 8083:80 -e VITE_APP_NAME="Mi Tienda" panini-fake:1.0.0   # http://localhost:8083/tienda/health
+docker build --build-arg VITE_BASE_HREF=/tienda/ -t panini-store-redesign:1.0.0 .
+docker run --rm -p 8083:80 -e VITE_APP_NAME="Mi Tienda" panini-store-redesign:1.0.0   # http://localhost:8083/tienda/health
 ```
 
 Con Compose: `docker compose -f docker-compose.prod.yml up --build` (producción, `http://localhost:8083`) o

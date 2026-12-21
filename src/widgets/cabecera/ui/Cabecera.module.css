@@ -8,21 +8,24 @@
 }
 
 .principal {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  min-height: 4rem;
-  padding-block: 0.35rem;
+
+  /* Cabecera compacta del estándar: 56 px (8 px de relleno + controles de 40 px). */
+  min-height: 3.5rem;
+  padding-block: 0.5rem;
 }
 
 .icono {
   display: grid;
   flex: none;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 2.5rem;
+  height: 2.5rem;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radio-control);
   background: transparent;
   color: var(--color-texto-marca);
   cursor: pointer;
@@ -46,18 +49,48 @@
 
 .logo {
   display: block;
-  width: clamp(8rem, 12vw, 11rem);
-  height: auto;
+  width: auto;
+  height: 2rem;
 }
 
 .acciones {
   display: flex;
   align-items: center;
+  gap: 0.5rem;
   margin-inline-start: auto;
 }
 
 @media (width < 48rem) {
+  .principal {
+    gap: 0.5rem;
+  }
+
   .secundario {
     display: none;
+  }
+
+  /* En móvil los iconos van juntos para que el buscador conserve espacio. */
+  .acciones {
+    gap: 0;
+  }
+
+  .logo {
+    height: 1.5rem;
+  }
+}
+
+/* Con el buscador móvil abierto, el resto de la fila se oculta detrás. */
+.principal:has(form[data-abierto]) > :not(form) {
+  visibility: hidden;
+}
+
+/* Teléfonos angostos: logo y separaciones más chicos para que quepan los cinco controles. */
+@media (width < 26rem) {
+  .principal {
+    gap: 0.25rem;
+  }
+
+  .logo {
+    height: 1.25rem;
   }
 }

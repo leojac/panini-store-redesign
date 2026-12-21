@@ -1,9 +1,9 @@
 {
-  "name": "panini-fake",
+  "name": "panini-store-redesign",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Maqueta de tienda Panini: React + TypeScript + Vite.",
+  "description": "Rediseño no oficial (concepto de portafolio) de la tienda en línea de Panini México: React + TypeScript + Vite.",
   "engines": {
     "node": ">=22.22.1 <23",
     "npm": ">=10.8.2"
@@ -23,6 +23,7 @@
     "check": "npm run lint && npm run stylelint && npm run format:check && npm run typecheck",
     "perf:budget": "node scripts/check-bundle-budget.mjs",
     "perf:check": "npm run build && npm run perf:budget",
+    "identidad": "node scripts/identidad.mjs",
     "verify": "npm run check && npm run test:coverage && npm run perf:check",
     "prepare": "husky"
   },
@@ -35,9 +36,9 @@
     "zustand": "^5.0.2"
   },
   "devDependencies": {
-    "@commitlint/cli": "^19.6.0",
-    "@commitlint/config-conventional": "^19.6.0",
-    "@eslint/js": "^9.17.0",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@eslint/js": "^10.0.1",
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.1.0",
     "@testing-library/user-event": "^14.5.2",
@@ -46,12 +47,12 @@
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.3.4",
     "@vitest/coverage-v8": "^5.1.2",
-    "eslint": "^9.17.0",
-    "eslint-plugin-jsx-a11y": "^6.10.2",
-    "eslint-plugin-react-hooks": "^5.1.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-jsx-a11y-x": "^0.2.1",
+    "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^15.14.0",
     "husky": "^9.1.7",
-    "jsdom": "^25.0.1",
+    "jsdom": "^31.3.0",
     "prettier": "^3.4.0",
     "stylelint": "^16.12.0",
     "stylelint-config-standard": "^36.0.1",
@@ -59,5 +60,8 @@
     "typescript-eslint": "^8.18.0",
     "vite": "^6.0.0",
     "vitest": "^5.1.2"
+  },
+  "allowScripts": {
+    "esbuild": true
   }
 }

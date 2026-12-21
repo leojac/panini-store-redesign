@@ -1,31 +1,15 @@
-import { Check, LockKeyhole, Monitor, Moon, Plus, Sun } from 'lucide-react';
-import { type FormEvent, useEffect, useState } from 'react';
+import { Check, LockKeyhole, Plus } from 'lucide-react';
+import { type FormEvent, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { env } from '@shared/config/env';
-import {
-  aplicarPreferenciaTema,
-  guardarPreferenciaTema,
-  leerPreferenciaTema,
-  type PreferenciaTema,
-} from '@shared/config/tema';
 import { type SeccionCuenta } from '../model/cuenta';
 import estilos from './CuentaContenido.module.css';
 
 function GestionUsuario() {
-  const [tema, setTema] = useState<PreferenciaTema>(leerPreferenciaTema);
   const [actual, setActual] = useState('');
   const [nueva, setNueva] = useState('');
   const [confirmacion, setConfirmacion] = useState('');
   const [mensaje, setMensaje] = useState('');
-
-  useEffect(() => {
-    aplicarPreferenciaTema(tema);
-  }, [tema]);
-
-  const cambiarTema = (preferencia: PreferenciaTema) => {
-    guardarPreferenciaTema(preferencia);
-    setTema(preferencia);
-  };
 
   const cambiarContrasena = (evento: FormEvent<HTMLFormElement>) => {
     evento.preventDefault();
@@ -47,39 +31,6 @@ function GestionUsuario() {
 
   return (
     <div className={estilos.seccion}>
-      <section className={estilos.tarjeta} aria-labelledby="preferencias-tema">
-        <div>
-          <h3 id="preferencias-tema">Apariencia</h3>
-          <p>Elige cómo quieres ver la tienda.</p>
-        </div>
-        <div className={estilos.opcionesTema}>
-          <button
-            type="button"
-            aria-pressed={tema === 'sistema'}
-            onClick={() => cambiarTema('sistema')}
-          >
-            <Monitor size={18} aria-hidden="true" /> Sistema
-            {tema === 'sistema' && <Check size={16} aria-hidden="true" />}
-          </button>
-          <button
-            type="button"
-            aria-pressed={tema === 'claro'}
-            onClick={() => cambiarTema('claro')}
-          >
-            <Sun size={18} aria-hidden="true" /> Claro
-            {tema === 'claro' && <Check size={16} aria-hidden="true" />}
-          </button>
-          <button
-            type="button"
-            aria-pressed={tema === 'oscuro'}
-            onClick={() => cambiarTema('oscuro')}
-          >
-            <Moon size={18} aria-hidden="true" /> Oscuro
-            {tema === 'oscuro' && <Check size={16} aria-hidden="true" />}
-          </button>
-        </div>
-      </section>
-
       <section className={estilos.tarjeta} aria-labelledby="cambiar-contrasena">
         <div className={estilos.tituloTarjeta}>
           <LockKeyhole size={19} aria-hidden="true" />

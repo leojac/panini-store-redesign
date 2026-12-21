@@ -10,12 +10,12 @@
   display: block;
   padding: 0.8rem 0.75rem;
   border-radius: 0.5rem;
-  color: var(--texto);
+  color: var(--color-texto);
   font-size: 1.05rem;
   font-weight: 600;
   text-decoration: none;
 }
 
 .enlace:hover {
-  background: var(--fondo-suave);
+  background: var(--color-superficie-suave);
 }

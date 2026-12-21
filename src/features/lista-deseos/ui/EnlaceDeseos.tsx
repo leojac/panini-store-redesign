@@ -13,7 +13,7 @@ export function EnlaceDeseos() {
       className={estilos.enlace}
       aria-label={`Lista de deseos, ${total} ${total === 1 ? 'producto' : 'productos'}`}
     >
-      <Heart size={24} />
+      <Heart size={20} />
       {total > 0 && (
         <span className={estilos.contador} aria-hidden="true">
           {total}

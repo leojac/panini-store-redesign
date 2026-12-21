@@ -3,9 +3,9 @@
   flex-direction: column;
   height: 100%;
   overflow: hidden;
-  border: 1px solid var(--borde);
+  border: 1px solid var(--color-borde);
   border-radius: var(--radio);
-  background: var(--superficie);
+  background: var(--color-superficie);
   box-shadow: var(--sombra);
 }
 
@@ -28,7 +28,7 @@
   width: 100%;
   aspect-ratio: 2 / 3;
   overflow: hidden;
-  background: var(--fondo-suave);
+  background: var(--color-superficie-suave);
 }
 
 .imagen a {
@@ -44,8 +44,8 @@
   inset-inline-start: 0.6rem;
   padding: 0.15rem 0.55rem;
   border-radius: 999px;
-  background: var(--color-acento);
-  color: var(--color-texto-acento);
+  background: var(--color-destacado);
+  color: var(--color-sobre-destacado);
   font-size: 0.85rem;
   font-weight: 800;
 }
@@ -70,7 +70,7 @@
 }
 
 .titulo a {
-  color: var(--texto);
+  color: var(--color-texto);
   text-decoration: none;
 }
 
@@ -80,7 +80,7 @@
 
 .autor {
   margin: 0;
-  color: var(--texto-suave);
+  color: var(--color-texto-secundario);
   font-size: 0.875rem;
 }
 
@@ -93,7 +93,7 @@
 }
 
 .lista {
-  color: var(--texto-suave);
+  color: var(--color-texto-secundario);
   font-size: 0.9rem;
 }
 

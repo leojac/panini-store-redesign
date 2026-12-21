@@ -27,7 +27,7 @@
 
 .primario {
   background: var(--color-accion-fondo);
-  color: var(--color-accion-texto);
+  color: var(--color-sobre-accion);
 }
 
 .primario:hover:not(:disabled) {
@@ -35,7 +35,7 @@
 }
 
 .exito {
-  background: var(--color-exito-fondo);
+  background: var(--color-exito-solido);
   color: var(--color-texto-sobre-exito);
 }
 
@@ -45,7 +45,7 @@
 
 .secundario {
   border-color: var(--color-accion);
-  background: var(--superficie);
+  background: var(--color-superficie);
   color: var(--color-accion);
 }
 
@@ -55,9 +55,9 @@
 
 .fantasma {
   background: transparent;
-  color: var(--texto);
+  color: var(--color-texto);
 }
 
 .fantasma:hover:not(:disabled) {
-  background: var(--fondo-suave);
+  background: var(--color-superficie-suave);
 }

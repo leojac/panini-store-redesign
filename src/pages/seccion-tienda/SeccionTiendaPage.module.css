@@ -12,7 +12,7 @@
   justify-items: center;
   gap: 0.8rem;
   padding: 2rem;
-  border: 1px solid var(--borde);
+  border: 1px solid var(--color-borde);
   border-radius: var(--radio);
   background: radial-gradient(
     ellipse at 50% 0,
@@ -55,9 +55,9 @@
 
 .etiquetas span {
   padding: 0.3rem 0.7rem;
-  border: 1px solid var(--borde);
+  border: 1px solid var(--color-borde);
   border-radius: 999px;
-  background: var(--superficie);
+  background: var(--color-superficie);
   color: var(--color-accion);
   font-size: 0.76rem;
   font-weight: 750;
@@ -71,7 +71,7 @@
 .detalle {
   max-width: 38rem;
   margin: 0;
-  color: var(--texto-suave);
+  color: var(--color-texto-secundario);
   line-height: 1.6;
 }
 
@@ -83,7 +83,7 @@
   padding: 0.75rem 1rem;
   border-radius: 0.6rem;
   background: var(--color-accion-fondo);
-  color: var(--color-accion-texto);
+  color: var(--color-sobre-accion);
   font-weight: 700;
   text-decoration: none;
 }

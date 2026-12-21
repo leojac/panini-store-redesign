@@ -1,6 +1,9 @@
 import react from '@vitejs/plugin-react';
 import { fileURLToPath } from 'node:url';
-import { defineConfig, loadEnv } from 'vite';
+import { loadEnv } from 'vite';
+// defineConfig de vitest/config acepta también la sección `test`: una sola configuración
+// para dev, build y pruebas, así las pruebas nunca corren sin jsdom.
+import { defineConfig } from 'vitest/config';
 import { normalizeBaseHref } from './src/shared/config/base';
 
 const ruta = (carpeta: string): string =>
@@ -30,5 +33,18 @@ export default defineConfig(({ mode }) => {
       },
     },
     build: { chunkSizeWarningLimit: 500 },
+    test: {
+      environment: 'jsdom',
+      setupFiles: ['./src/test/setup.ts'],
+      include: ['src/**/*.test.{ts,tsx}'],
+      css: false,
+      coverage: {
+        provider: 'v8',
+        reporter: ['text', 'html', 'lcov'],
+        include: ['src/**/*.{ts,tsx}'],
+        exclude: ['src/**/*.test.{ts,tsx}', 'src/**/index.ts', 'src/**/*.d.ts', 'src/main.tsx'],
+        thresholds: { statements: 25, branches: 20, functions: 20, lines: 25 },
+      },
+    },
   };
 });

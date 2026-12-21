@@ -52,14 +52,14 @@
   margin-top: 0.5rem;
   padding: 0.8rem 1.1rem;
   border-radius: 0.6rem;
-  background: var(--color-acento);
-  color: var(--color-texto-acento);
+  background: var(--color-destacado);
+  color: var(--color-sobre-destacado);
   font-weight: 800;
   text-decoration: none;
 }
 
 .cta:hover {
-  background: var(--color-acento-hover);
+  background: var(--color-destacado-hover);
 }
 
 .secciones {
@@ -100,10 +100,10 @@
   align-items: center;
   gap: var(--espacio-3);
   padding: var(--espacio-4);
-  border: 1px solid var(--borde);
+  border: 1px solid var(--color-borde);
   border-radius: var(--radio);
-  background: var(--superficie);
-  color: var(--texto);
+  background: var(--color-superficie);
+  color: var(--color-texto);
   text-decoration: none;
   box-shadow: var(--sombra);
   transition:
@@ -122,7 +122,7 @@
 }
 
 .tarjeta small {
-  color: var(--texto-suave);
+  color: var(--color-texto-secundario);
   line-height: 1.4;
 }
 

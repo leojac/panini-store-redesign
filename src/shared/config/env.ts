@@ -14,7 +14,7 @@ export function parseLatency(value: string, fallback = 350): number {
 
 export function readEnv(): Env {
   return {
-    appName: getConfig('VITE_APP_NAME', 'Panini'),
+    appName: getConfig('VITE_APP_NAME', 'Panini Store Redesign'),
     mockLatencyMs: parseLatency(getConfig('VITE_MOCK_LATENCY_MS', '350')),
   };
 }

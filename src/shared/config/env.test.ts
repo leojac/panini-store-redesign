@@ -38,6 +38,6 @@ describe('readEnv', () => {
   });
 
   it('tiene valores por defecto', () => {
-    expect(readEnv().appName).toBe('Panini');
+    expect(readEnv().appName).toBe('Panini Store Redesign');
   });
 });

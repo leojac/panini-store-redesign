@@ -22,5 +22,5 @@
 }
 
 .etiqueta:hover {
-  background: var(--color-fondo-secundario);
+  background: var(--color-superficie-suave);
 }

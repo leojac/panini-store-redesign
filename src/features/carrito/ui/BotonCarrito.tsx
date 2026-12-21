@@ -16,7 +16,7 @@ export function BotonCarrito() {
       aria-label={`Carrito, ${total} ${total === 1 ? 'artículo' : 'artículos'}`}
       onClick={abrir}
     >
-      <ShoppingCart size={24} />
+      <ShoppingCart size={20} />
       {total > 0 && (
         <span className={estilos.contador} aria-hidden="true">
           {total}

@@ -1,12 +1,12 @@
 export type PreferenciaTema = 'sistema' | 'claro' | 'oscuro';
 
 const CLAVE_TEMA = 'panini-tema';
-const CONSULTA_TEMA_OSCURO = '(prefers-color-scheme: dark)';
 
 function esPreferenciaTema(valor: string | null): valor is PreferenciaTema {
   return valor === 'sistema' || valor === 'claro' || valor === 'oscuro';
 }
 
+/** Preferencia guardada; "sistema" si no hay (primera visita) o el almacenamiento falla. */
 export function leerPreferenciaTema(): PreferenciaTema {
   try {
     const guardado = window.localStorage.getItem(CLAVE_TEMA);
@@ -16,11 +16,17 @@ export function leerPreferenciaTema(): PreferenciaTema {
   }
 }
 
+/** Valor de `data-theme` en <html>; `null` = sin atributo, manda el sistema operativo (tema.css). */
+export function atributoTema(preferencia: PreferenciaTema): 'light' | 'dark' | null {
+  if (preferencia === 'claro') return 'light';
+  if (preferencia === 'oscuro') return 'dark';
+  return null;
+}
+
 export function aplicarPreferenciaTema(preferencia: PreferenciaTema): void {
-  const oscuro =
-    preferencia === 'oscuro' ||
-    (preferencia === 'sistema' && window.matchMedia?.(CONSULTA_TEMA_OSCURO).matches === true);
-  document.documentElement.dataset.tema = oscuro ? 'oscuro' : 'claro';
+  const atributo = atributoTema(preferencia);
+  if (atributo) document.documentElement.dataset.theme = atributo;
+  else document.documentElement.removeAttribute('data-theme');
 }
 
 export function guardarPreferenciaTema(preferencia: PreferenciaTema): void {
@@ -34,9 +40,4 @@ export function guardarPreferenciaTema(preferencia: PreferenciaTema): void {
 
 export function inicializarTema(): void {
   aplicarPreferenciaTema(leerPreferenciaTema());
-
-  const consulta = window.matchMedia?.(CONSULTA_TEMA_OSCURO);
-  consulta?.addEventListener('change', () => {
-    if (leerPreferenciaTema() === 'sistema') aplicarPreferenciaTema('sistema');
-  });
 }

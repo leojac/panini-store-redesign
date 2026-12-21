@@ -14,7 +14,7 @@
 .item:not(:last-child)::after {
   content: '›';
   margin-inline-start: 0.35rem;
-  color: var(--texto-suave);
+  color: var(--color-texto-secundario);
 }
 
 .item a {
@@ -22,5 +22,5 @@
 }
 
 .item span {
-  color: var(--texto-suave);
+  color: var(--color-texto-secundario);
 }

@@ -3,13 +3,13 @@
   justify-items: center;
   gap: 0.5rem;
   padding: 3rem 1rem;
-  color: var(--texto-suave);
+  color: var(--color-texto-secundario);
   text-align: center;
 }
 
 .titulo {
   margin: 0;
-  color: var(--texto);
+  color: var(--color-texto);
   font-size: 1.15rem;
   font-weight: 700;
 }
@@ -22,7 +22,7 @@
 .giro {
   width: 2rem;
   height: 2rem;
-  border: 3px solid var(--borde);
+  border: 3px solid var(--color-borde);
   border-top-color: var(--color-accion);
   border-radius: 50%;
 }

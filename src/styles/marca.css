@@ -1,0 +1,13 @@
+/*
+ * Ajustes de la marca sobre los componentes del estándar (theme-menu.css no se modifica).
+ * La cabecera de Panini es un degradado azul: el botón del menú de tema usa el mismo trato que
+ * los otros iconos de la cabecera (texto blanco y hover translúcido).
+ */
+header .theme-menu-trigger {
+  color: var(--color-texto-marca);
+}
+
+header .theme-menu-trigger:hover,
+header .theme-menu-trigger[aria-expanded='true'] {
+  background: rgb(255 255 255 / 14%);
+}

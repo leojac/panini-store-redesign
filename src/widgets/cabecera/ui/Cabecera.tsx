@@ -5,7 +5,7 @@ import { BuscadorCatalogo } from '@features/catalogo';
 import { BotonCarrito, PanelCarrito } from '@features/carrito';
 import { EnlaceDeseos } from '@features/lista-deseos';
 import { env } from '@shared/config/env';
-import { Panel } from '@shared/ui';
+import { MenuTema, Panel } from '@shared/ui';
 import { TITULOS_CUENTA, type SeccionCuenta } from '../model/cuenta';
 import { MenuLateral } from './MenuLateral';
 import { CuentaContenido } from './CuentaContenido';
@@ -39,7 +39,7 @@ export function Cabecera() {
           aria-label="Abrir menú"
           onClick={() => setMenuAbierto(true)}
         >
-          <Menu size={24} />
+          <Menu size={20} />
         </button>
 
         <Link to="/" className={estilos.marca} aria-label={`${env.appName}, ir al inicio`}>
@@ -60,9 +60,10 @@ export function Cabecera() {
             aria-label="Notificaciones"
             onClick={() => setInfo('notificaciones')}
           >
-            <Bell size={24} />
+            <Bell size={20} />
           </button>
           <BotonCarrito />
+          <MenuTema />
           <MenuCuenta onAbrir={setSeccionCuenta} onCerrarSesion={() => setInfo('sesionCerrada')} />
         </div>
       </div>

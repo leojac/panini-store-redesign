@@ -19,7 +19,7 @@
   },
   "overrides": [
     {
-      "files": ["src/shared/ui/select.css"],
+      "files": ["src/shared/ui/select.css", "src/styles/theme-menu.css", "src/styles/marca.css"],
       "rules": {
         "selector-class-pattern": null
       }

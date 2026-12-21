@@ -5,27 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Panini: explora álbumes, cómics, mangas, libros y mercancía."
+      content="Rediseño no oficial de la tienda en línea de Panini México: catálogo de mangas con filtros, carrito y lista de deseos. Proyecto de portafolio, sin relación con Panini."
     />
-    <script>
-      (() => {
-        let preferencia = 'sistema';
-        try {
-          const guardada = localStorage.getItem('panini-tema');
-          if (guardada === 'claro' || guardada === 'oscuro' || guardada === 'sistema') {
-            preferencia = guardada;
-          }
-        } catch {
-          // Usa la preferencia del sistema si el almacenamiento no está disponible.
-        }
-        const oscuro =
-          preferencia === 'oscuro' ||
-          (preferencia === 'sistema' && matchMedia('(prefers-color-scheme: dark)').matches);
-        document.documentElement.dataset.tema = oscuro ? 'oscuro' : 'claro';
-      })();
-    </script>
-    <link rel="icon" type="image/jpeg" href="%BASE_URL%panini-favicon.jpeg" />
-    <title>Panini</title>
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)" />
+    <script src="%BASE_URL%theme-init.js"></script>
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <title>Panini Store Redesign · Concepto no oficial</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Panini Store Redesign" />
+    <meta property="og:title" content="Panini Store Redesign · Concepto no oficial" />
+    <meta
+      property="og:description"
+      content="Rediseño no oficial de la tienda en línea de Panini México: catálogo de mangas con filtros, carrito y lista de deseos. Proyecto de portafolio, sin relación con Panini."
+    />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:image" content="%BASE_URL%og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Panini Store Redesign: concepto no oficial de rediseño"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <script src="%BASE_URL%config.js"></script>
   </head>
   <body>

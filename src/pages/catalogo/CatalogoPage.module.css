@@ -34,7 +34,7 @@
 
 .conteo {
   margin: 0.25rem 0 0;
-  color: var(--texto-suave);
+  color: var(--color-texto-secundario);
 }
 
 .herramientas {

@@ -1,6 +1,9 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import '@styles/tema.css';
+import '@styles/theme-menu.css';
 import '@styles/global.css';
+import '@styles/marca.css';
 import { App } from '@app/App';
 import { inicializarTema } from '@shared/config/tema';
 
